@@ -1,3 +1,6 @@
+/* ============================================
+   RESET & BASE STYLES
+   ============================================ */
 *{
   margin:0;
   padding:0;
@@ -5,7 +8,9 @@
   font-family:Arial, sans-serif;
 }
 
-
+/* ============================================
+   HEADER STYLES
+   ============================================ */
 header{
   position:fixed;
   top:0;
@@ -16,12 +21,46 @@ header{
   padding:0 40px;
   display:flex;
   align-items:center;
+  justify-content:space-between;
   z-index:1000;
 }
 
 .logo{
   font-size:22px;
   font-weight:bold;
+  z-index:1001;
+}
+
+/* Hamburger Menu Button */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  z-index: 1001;
+}
+
+.menu-toggle span {
+  width: 25px;
+  height: 3px;
+  background: white;
+  margin: 3px 0;
+  transition: 0.3s;
+  border-radius: 3px;
+}
+
+.menu-toggle.active span:nth-child(1) {
+  transform: rotate(-45deg) translate(-5px, 6px);
+}
+
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+  transform: rotate(45deg) translate(-5px, -6px);
 }
 
 .nav-container{
@@ -39,19 +78,19 @@ header{
   color:white;
   text-decoration:none;
   font-size:15px;
+  transition: color 0.3s;
 }
 
 .nav-links a:hover{
   color:yellow;
 }
 
+
 body{
   padding-top:70px;
 }
 
-
 section{
- 
   padding:80px 40px;
 }
 
@@ -80,7 +119,7 @@ h1{
   justify-content:space-between;
   gap:40px;
   margin:auto;
-  flex-wrap:wrap; /* auto responsive */
+  flex-wrap:wrap;
 }
 
 .hero-text{
@@ -117,16 +156,14 @@ h1{
   background:white;
 }
 
-
 .hero-image img{
   width:300px;
   height:330px;
- 
   border-radius:50%;
   border:4px solid white;
 }
 
-/* ABOUT */
+
 .section-title{
   text-align:center;
   font-size:2.5rem;
@@ -177,7 +214,7 @@ h1{
   color: #eee;
 }
 
-/* SKILLS */
+
 #skills{
   background:#f4f6f9;
   padding:80px 40px;
@@ -204,12 +241,10 @@ h1{
   transform:translateY(-6px);
 }
 
-
 .skill-icon{
   font-size:30px;
   color:#2c5364; 
   margin-bottom:10px;
-  
 }
 
 .skill-card h3{
@@ -239,28 +274,17 @@ h1{
 }
 
 
-footer{
-  background:#222;
-  color:white;
-  text-align:center;
-  padding:20px;
-}
-
-
-/* experiance */
 #experience{
   background:#f4f6f9;
   padding:80px 40px;
 }
 
-/* Timeline container */
 .timeline{
   position:relative;
   max-width:1000px;
   margin:auto;
 }
 
-/* Center vertical line */
 .timeline::before{
   content:'';
   position:absolute;
@@ -269,28 +293,22 @@ footer{
   width:3px;
   height:100%;
   background:#2c5364;
-  
 }
 
-/* Timeline items */
 .timeline-item{
   position:relative;
   width:50%;
   padding:20px 40px;
-  
 }
 
-/* Left side */
 .timeline-item.left{
   left:0;
 }
 
-/* Right side */
 .timeline-item.right{
   left:50%;
 }
 
-/* Card style */
 .card{
   background:#2c5364;
   color: #e0e0e0;
@@ -299,7 +317,6 @@ footer{
   box-shadow:0 4px 12px rgba(0,0,0,0.1);
 }
 
-/* Text */
 .card h3{
   margin-bottom:5px;
 }
@@ -316,7 +333,6 @@ footer{
   color:#ffffff;
 }
 
-/* Purple dot */
 .timeline-item::before{
   content:'';
   position:absolute;
@@ -327,10 +343,8 @@ footer{
   border:4px solid #000000;
   border-radius:50%;
   z-index:2;
-
 }
 
-/* Dot position */
 .timeline-item.left::before{
   right:-8px;
 }
@@ -340,20 +354,11 @@ footer{
 }
 
 
-/* Services Section */
-#services{
+#service{
   background:#f4f6f9;
   padding:80px 40px;
 }
 
-.section-title{
-  text-align:center;
-  font-size:32px;
-  margin-bottom:50px;
-  color:#333;
-}
-
-/* Grid Layout */
 .services-container{
   max-width:1100px;
   margin:auto;
@@ -362,7 +367,6 @@ footer{
   gap:30px;
 }
 
-/* Card */
 .service-card{
   background:white;
   padding:30px 20px;
@@ -372,18 +376,15 @@ footer{
   transition:0.3s ease;
 }
 
-
 .service-card:hover{
   transform:translateY(-8px);
 }
-
 
 .service-card i{
   font-size:35px;
   color:#2c5364;
   margin-bottom:15px;
 }
-
 
 .service-card h3{
   margin-bottom:10px;
@@ -392,14 +393,11 @@ footer{
 }
 
 
-
-/* SECTION  blog*/
 .blog-section {
   max-width: 1200px;
   margin: 80px auto;
   padding: 0 10px;
   text-align: center;
-
 }
 
 .blog-section h2 {
@@ -413,13 +411,18 @@ footer{
   margin-bottom: 45px;
 }
 
+.subtitle {
+  font-size: 14px;
+  color: #777;
+  margin-bottom: 45px;
+  text-align: center;
+}
 
 .blog-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 30px;
 }
-
 
 .blog-card {
   background: #fff;
@@ -435,7 +438,6 @@ footer{
   box-shadow: 0 18px 45px rgba(0, 0, 0, 0.12);
 }
 
-
 .blog-card .icon {
   height: 100px;
   width: 100%;
@@ -446,7 +448,6 @@ footer{
   align-items: center;
   justify-content: center;
 }
-
 
 .blog-card h3 {
   font-size: 18px;
@@ -460,7 +461,6 @@ footer{
   color: #555;
   margin: 0 20px 18px;
 }
-
 
 .blog-card a {
   display: inline-block;
@@ -477,28 +477,18 @@ footer{
 }
 
 
-@media (max-width: 576px) {
-  .blog-section h2 {
-    font-size: 26px;
-  }
-}
-
-
 #contact {
   max-width: 900px;
   margin: 60px auto;
   padding: 20px;
 }
 
-
-/* GRID MAIN */
 .contact-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 30px;
 }
 
-/* FORM */
 .contact-form {
   background: #fff;
   padding: 25px;
@@ -542,14 +532,12 @@ footer{
   background: #0e4f6b;
 }
 
-/* RIGHT INFO GRID */
 .contact-info {
   display: grid;
   grid-template-columns: 1fr;
   gap: 15px;
 }
 
-/* INFO BOX */
 .info-box {
   background: #fff;
   padding: 18px;
@@ -568,10 +556,386 @@ footer{
   color: #444;
 }
 
-/* RESPONSIVE */
-@media (max-width: 768px) {
-  .contact-grid {
-    grid-template-columns: 1fr;
+
+footer{
+  background:#2c5364;
+  color:white;
+  text-align:center;
+  padding:20px;
+}
+
+
+
+
+@media (max-width: 991px) {
+  header {
+    padding: 0 30px;
+  }
+  
+  .hero-text h1 {
+    font-size: 38px;
+  }
+  
+  .im {
+    font-size: 65px;
+  }
+  
+  .hero-image img {
+    width: 250px;
+    height: 280px;
+  }
+  
+  .section-title {
+    font-size: 2.2rem;
+  }
+  
+  .services-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+  }
+  
+  .timeline::before {
+    left: 30px;
+  }
+  
+  .timeline-item {
+    width: 100%;
+    padding-left: 70px;
+    padding-right: 20px;
+  }
+  
+  .timeline-item.left,
+  .timeline-item.right {
+    left: 0;
+  }
+  
+  .timeline-item::before {
+    left: 22px !important;
+    right: auto !important;
   }
 }
 
+
+@media (max-width: 767px) {
+  header {
+    padding: 0 25px;
+  }
+  
+  .logo {
+    font-size: 20px;
+  }
+  
+
+  .menu-toggle {
+    display: flex;
+  }
+  
+
+  .nav-container {
+    position: fixed;
+    top: 70px;
+    left: -100%;
+    width: 100%;
+    height: calc(100vh - 70px);
+    background: #222;
+    transition: left 0.3s ease;
+    margin-left: 0;
+    overflow-y: auto;
+  }
+  
+  .nav-container.active {
+    left: 0;
+  }
+  
+  .nav-links {
+    flex-direction: column;
+    gap: 0;
+    padding: 20px 0;
+    align-items: center;
+  }
+  
+  .nav-links li {
+    width: 100%;
+    text-align: center;
+    border-bottom: 1px solid #444;
+  }
+  
+  .nav-links a {
+    display: block;
+    padding: 15px 20px;
+    font-size: 16px;
+  }
+  
+  body {
+    padding-top: 70px;
+  }
+  
+  section {
+    padding: 60px 25px;
+  }
+  
+  .hero {
+    min-height: calc(100vh - 70px);
+    padding: 40px 25px;
+  }
+  
+  .hero-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 30px;
+  }
+  
+  .hero-text {
+    max-width: 100%;
+  }
+  
+  .hero-text h1 {
+    font-size: 32px;
+  }
+  
+  .im {
+    font-size: 55px;
+  }
+  
+  .hero-text p {
+    font-size: 15px;
+  }
+  
+  .hero-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+  }
+  
+  .btn {
+    width: 100%;
+    max-width: 250px;
+    text-align: center;
+    margin-right: 0;
+  }
+  
+  .hero-image img {
+    width: 220px;
+    height: 250px;
+  }
+  
+  .section-title {
+    font-size: 1.8rem;
+    margin: 2px 30px 40px;
+  }
+  
+  .About-container {
+    gap: 30px;
+  }
+  
+  .About-text p {
+    font-size: 16px;
+  }
+  
+  .stats-cart {
+    grid-template-columns: 1fr;
+  }
+  
+  .skills-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .services-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .blog-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  
+  #contact {
+    margin: 40px auto;
+  }
+}
+
+
+@media (max-width: 480px) {
+  header {
+    padding: 0 15px;
+  }
+  
+  .logo {
+    font-size: 18px;
+  }
+  
+  section {
+    padding: 40px 15px;
+  }
+  
+  .hero-text h1 {
+    font-size: 26px;
+  }
+  
+  .im {
+    font-size: 42px;
+    display: block;
+  }
+  
+  .name {
+    display: block;
+    margin-top: 5px;
+  }
+  
+  .hero-text p {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  
+  .hero-image img {
+    width: 180px;
+    height: 210px;
+  }
+  
+  .btn {
+    padding: 10px 18px;
+    font-size: 14px;
+  }
+  
+  .section-title {
+    font-size: 1.5rem;
+    margin: 2px 15px 30px;
+  }
+  
+  .section-title::after {
+    width: 80px;
+    height: 4px;
+  }
+  
+  .About-text p {
+    font-size: 14px;
+    margin-bottom: 15px;
+  }
+  
+  .stats-cart h2 {
+    font-size: 1.5rem;
+  }
+  
+  .ststs {
+    padding: 20px;
+  }
+  
+  .skill-card {
+    padding: 18px;
+  }
+  
+  .skill-card h3 {
+    font-size: 16px;
+  }
+  
+  .skill-card p {
+    font-size: 12px;
+  }
+  
+  .timeline-item {
+    padding-left: 55px;
+    padding-right: 10px;
+  }
+  
+  .timeline::before {
+    left: 25px;
+  }
+  
+  .timeline-item::before {
+    left: 17px !important;
+    width: 14px;
+    height: 14px;
+  }
+  
+  .card {
+    padding: 15px;
+  }
+  
+  .card h3 {
+    font-size: 15px;
+  }
+  
+  .card span {
+    font-size: 12px;
+  }
+  
+  .card p {
+    font-size: 13px;
+  }
+  
+  .service-card {
+    padding: 20px 15px;
+  }
+  
+  .service-card i {
+    font-size: 28px;
+  }
+  
+  .service-card h3 {
+    font-size: 16px;
+  }
+  
+  .service-card p {
+    font-size: 13px;
+  }
+  
+  .blog-card h3 {
+    font-size: 16px;
+    margin: 15px 15px 8px;
+  }
+  
+  .blog-card p {
+    font-size: 13px;
+    margin: 0 15px 15px;
+  }
+  
+  .blog-card a {
+    margin: 0 15px 18px;
+    font-size: 13px;
+  }
+  
+  .contact-form {
+    padding: 18px;
+    gap: 12px;
+  }
+  
+  .contact-form input,
+  .contact-form textarea {
+    padding: 10px;
+    font-size: 13px;
+  }
+  
+  .contact-form textarea {
+    height: 110px;
+  }
+  
+  .contact-form button {
+    padding: 10px;
+    font-size: 14px;
+  }
+  
+  .info-box {
+    padding: 12px;
+  }
+  
+  .info-box h4 {
+    font-size: 15px;
+  }
+  
+  .info-box p {
+    font-size: 13px;
+  }
+  
+  footer {
+    padding: 15px;
+    font-size: 13px;
+  }
+}
